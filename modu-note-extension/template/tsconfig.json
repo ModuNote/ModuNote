@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "@modunote/extension-api"
+    ],
+    "rootDir": "src",
+    "outDir": "dist/widget"
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
+}

@@ -1,0 +1,20 @@
+[project]
+name = "modu-note-server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.136.1",
+]
+
+
+[tool.pytest.ini_options]
+pythonpath = [
+    ".",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]

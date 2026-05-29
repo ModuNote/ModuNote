@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.npm-cache/
+npm-debug.log*
+
+template/dist/
+template/build/
+examples/*/dist/
+examples/*/build/

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Pomodoro Timer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: Canvas;
+        color: CanvasText;
+      }
+
+      main {
+        display: grid;
+        gap: 14px;
+        padding: 12px;
+      }
+
+      .timer {
+        align-content: center;
+        border: 1px solid color-mix(in srgb, CanvasText 14%, Canvas);
+        border-radius: 8px;
+        display: grid;
+        gap: 12px;
+        min-height: 210px;
+        padding: 16px;
+      }
+
+      .mode {
+        color: color-mix(in srgb, CanvasText 72%, Canvas);
+        font-size: 13px;
+        font-weight: 750;
+        text-transform: uppercase;
+      }
+
+      time {
+        font-size: 52px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+        letter-spacing: 0;
+        line-height: 1;
+        overflow-wrap: anywhere;
+      }
+
+      progress {
+        accent-color: #188038;
+        height: 8px;
+        width: 100%;
+      }
+
+      .meta {
+        color: color-mix(in srgb, CanvasText 62%, Canvas);
+        display: flex;
+        flex-wrap: wrap;
+        font-size: 12px;
+        gap: 8px;
+      }
+
+      .modes,
+      .actions {
+        display: grid;
+        gap: 8px;
+      }
+
+      .modes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      button {
+        appearance: none;
+        border: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+        border-radius: 8px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 38px;
+        padding: 8px;
+      }
+
+      button:focus-visible {
+        outline: 2px solid #188038;
+        outline-offset: 2px;
+      }
+
+      .mode-button {
+        background: color-mix(in srgb, CanvasText 7%, Canvas);
+        color: CanvasText;
+      }
+
+      .mode-button[aria-pressed="true"] {
+        background: #188038;
+        border-color: #146c2e;
+        color: #ffffff;
+      }
+
+      .primary {
+        background: #1a73e8;
+        border-color: #1558b0;
+        color: #ffffff;
+      }
+
+      .secondary {
+        background: color-mix(in srgb, CanvasText 7%, Canvas);
+        color: CanvasText;
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-label="Pomodoro timer">
+      <section class="timer" aria-label="Current timer">
+        <div id="mode" class="mode">Focus</div>
+        <time id="time" datetime="PT1500S">25:00</time>
+        <progress id="progress" max="1" value="0" aria-label="Timer progress"></progress>
+        <div class="meta">
+          <span id="next">Next: Short break</span>
+          <span id="sessions">0 completed</span>
+        </div>
+      </section>
+      <div class="modes" aria-label="Timer mode">
+        <button class="mode-button" type="button" data-mode="focus" aria-pressed="true">Focus</button>
+        <button class="mode-button" type="button" data-mode="shortBreak" aria-pressed="false">Short</button>
+        <button class="mode-button" type="button" data-mode="longBreak" aria-pressed="false">Long</button>
+      </div>
+      <div class="actions">
+        <button id="toggle" class="primary" type="button">Start</button>
+        <button id="reset" class="secondary" type="button">Reset</button>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

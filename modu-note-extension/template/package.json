@@ -1,0 +1,52 @@
+{
+  "name": "@modunote/extension-template",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-widget-assets.mjs",
+    "test": "vitest run",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json",
+    "check": "npm run typecheck:scripts && npm run build && npm run test && npm run package:mnext",
+    "stage": "node scripts/stage-package.mjs",
+    "package:mnext": "npm run build && npm run stage && cd ../../modu_note && dart run tool/package_extension_archive.dart ../modu-note-extension/template/build/package ../modu-note-extension/template/build/modunote-extension-template.mnext"
+  },
+  "moduNote": {
+    "id": "modunote.extension-template",
+    "displayName": "Extension Template",
+    "engines": {
+      "moduNote": "^0.1.0"
+    },
+    "activationEvents": [
+      "onWorkbenchReady"
+    ],
+    "contributes": {
+      "panels": [
+        {
+          "id": "modunote.extension-template.panel",
+          "title": "Extension Template",
+          "placement": "rightPanel",
+          "html": "dist/widget/index.html"
+        }
+      ],
+      "commands": [
+        {
+          "command": "modunote.extension-template.refresh",
+          "title": "Refresh Extension Template",
+          "handler": "widget"
+        }
+      ]
+    },
+    "capabilities": [
+      "state:read:workspace.snapshot",
+      "commands:execute:editor.history.undo",
+      "commands:execute:editor.history.redo"
+    ]
+  },
+  "devDependencies": {
+    "@modunote/extension-api": "file:../../modu_note/extension_api",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "extensions": [
+    {
+      "id": "modunote.gemini-screenshot-assistant",
+      "packageName": "modunote-gemini-screenshot-assistant",
+      "packageVersion": "0.1.0",
+      "packageAssetPath": "assets/extensions/a-gemini-screenshot-assistant/package.json",
+      "assetRootPath": "assets/extensions/a-gemini-screenshot-assistant",
+      "widgetAssetPaths": [
+        "dist/widget/assistant.js",
+        "dist/widget/index.html",
+        "dist/widget/main.js"
+      ]
+    },
+    {
+      "id": "modunote.command-timeline-recorder",
+      "packageName": "modunote-command-timeline-recorder",
+      "packageVersion": "0.1.0",
+      "packageAssetPath": "assets/extensions/command-timeline-recorder/package.json",
+      "assetRootPath": "assets/extensions/command-timeline-recorder",
+      "widgetAssetPaths": [
+        "dist/widget/index.html",
+        "dist/widget/main.js",
+        "dist/widget/recorder.js"
+      ]
+    }
+  ]
+}

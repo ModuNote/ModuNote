@@ -1,0 +1,42 @@
+{
+  "name": "modu-note-extension-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "template",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @modunote/extension-template",
+    "build:calculator": "npm run build --workspace @modunote/example-calculator",
+    "build:clock": "npm run build --workspace @modunote/example-clock",
+    "build:command": "npm run build --workspace modunote-command-timeline-recorder",
+    "build:gemini": "npm run build --workspace modunote-gemini-screenshot-assistant",
+    "build:pomodoro": "npm run build --workspace modunote-pomodoro-timer",
+    "test": "npm run test --workspace @modunote/extension-template",
+    "test:calculator": "npm run test --workspace @modunote/example-calculator",
+    "test:clock": "npm run test --workspace @modunote/example-clock",
+    "test:command": "npm run test --workspace modunote-command-timeline-recorder",
+    "test:gemini": "npm run test --workspace modunote-gemini-screenshot-assistant",
+    "test:pomodoro": "npm run test --workspace modunote-pomodoro-timer",
+    "typecheck:scripts": "npm run typecheck:scripts --workspace @modunote/extension-template",
+    "typecheck:scripts:calculator": "npm run typecheck:scripts --workspace @modunote/example-calculator",
+    "typecheck:scripts:clock": "npm run typecheck:scripts --workspace @modunote/example-clock",
+    "typecheck:scripts:command": "npm run typecheck:scripts --workspace modunote-command-timeline-recorder",
+    "typecheck:scripts:gemini": "npm run typecheck:scripts --workspace modunote-gemini-screenshot-assistant",
+    "typecheck:scripts:pomodoro": "npm run typecheck:scripts --workspace modunote-pomodoro-timer",
+    "check": "npm run typecheck:scripts && npm run build && npm run test && npm run typecheck:scripts:calculator && npm run build:calculator && npm run test:calculator && npm run typecheck:scripts:clock && npm run build:clock && npm run test:clock && npm run typecheck:scripts:command && npm run build:command && npm run test:command && npm run typecheck:scripts:gemini && npm run build:gemini && npm run test:gemini && npm run typecheck:scripts:pomodoro && npm run build:pomodoro && npm run test:pomodoro && npm run package:template && npm run package:calculator && npm run package:clock && npm run package:command && npm run package:gemini && npm run package:pomodoro",
+    "stage:template": "npm run stage --workspace @modunote/extension-template",
+    "stage:calculator": "npm run stage --workspace @modunote/example-calculator",
+    "stage:clock": "npm run stage --workspace @modunote/example-clock",
+    "stage:command": "npm run stage --workspace modunote-command-timeline-recorder",
+    "stage:gemini": "npm run stage --workspace modunote-gemini-screenshot-assistant",
+    "stage:pomodoro": "npm run stage --workspace modunote-pomodoro-timer",
+    "package:template": "npm run package:mnext --workspace @modunote/extension-template",
+    "package:calculator": "npm run package:mnext --workspace @modunote/example-calculator",
+    "package:clock": "npm run package:mnext --workspace @modunote/example-clock",
+    "package:command": "npm run package:mnext --workspace modunote-command-timeline-recorder",
+    "package:gemini": "npm run package:mnext --workspace modunote-gemini-screenshot-assistant",
+    "package:pomodoro": "npm run package:mnext --workspace modunote-pomodoro-timer"
+  }
+}

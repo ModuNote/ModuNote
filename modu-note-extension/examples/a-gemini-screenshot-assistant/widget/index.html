@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gemini Screenshot Assistant</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: Canvas;
+        color: CanvasText;
+      }
+
+      main {
+        display: grid;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 16px;
+        margin: 0;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      button {
+        border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+        border-radius: 6px;
+        background: ButtonFace;
+        color: ButtonText;
+        cursor: pointer;
+        font: inherit;
+        min-height: 34px;
+        padding: 6px 10px;
+      }
+
+      button:disabled {
+        cursor: default;
+        opacity: 0.45;
+      }
+
+      img {
+        border: 1px solid color-mix(in srgb, CanvasText 18%, Canvas);
+        border-radius: 6px;
+        display: none;
+        max-height: 220px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      #status,
+      #prompt,
+      #error,
+      #metadata {
+        font-size: 13px;
+        margin: 0;
+      }
+
+      #error {
+        color: #b42318;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Gemini Assistant</h1>
+      <div class="toolbar">
+        <button id="select" type="button">Select Area</button>
+        <button id="prepare" type="button">Prepare Image</button>
+        <button id="open" type="button">Open Gemini</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <p id="status">No screenshot captured</p>
+      <p id="prompt"></p>
+      <p id="metadata"></p>
+      <p id="error" role="status" aria-live="polite"></p>
+      <img id="preview" alt="Selected editor region preview">
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
